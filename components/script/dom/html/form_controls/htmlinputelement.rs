@@ -2930,9 +2930,10 @@ impl VirtualMethods for HTMLInputElement {
 
         if event.is::<InputEvent>() {
             self.value_changed(cx, event.IsTrusted());
+            if event.IsTrusted() {
+                self.fire_value_change_events(cx, value_change_events);
+            }
         }
-
-        self.fire_value_change_events(cx, value_change_events);
 
         if let Some(super_type) = self.super_type() {
             super_type.handle_event(cx, event);
